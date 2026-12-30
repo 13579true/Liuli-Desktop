@@ -19,12 +19,11 @@ jobs:
         run: |
           set -euo pipefail
           if gh release view v6.1.1 >/dev/null 2>&1; then exit 0; fi
-          for name in Liuli-5.6.1-6.1.1.liuli Liuli-6.0.0-6.1.1.liuli SHA256SUMS.txt RELEASE-v6.1.1.md; do
-            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/$name?ref=$GITHUB_SHA" > "$name"
-          done
-          for n in {0..8}; do
-            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/parts/windows.00$n?ref=$GITHUB_SHA" >> Liuli-V6.1.1-Windows-Full.zip
-          done
+          git init -q
+          git fetch -q --no-tags --depth=1 "https://github.com/$GH_REPO.git" "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cat parts/windows.00{0..8} > Liuli-V6.1.1-Windows-Full.zip
           sha256sum -c SHA256SUMS.txt
           unzip -tq Liuli-V6.1.1-Windows-Full.zip
           gh release create v6.1.1 --target "$GITHUB_SHA" --title "星落琉璃盏 V6.1.1 · 稳定性修复" --notes-file RELEASE-v6.1.1.md Liuli-V6.1.1-Windows-Full.zip Liuli-5.6.1-6.1.1.liuli Liuli-6.0.0-6.1.1.liuli SHA256SUMS.txt

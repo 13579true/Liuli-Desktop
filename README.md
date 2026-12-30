@@ -12,11 +12,15 @@
 
 ## 初次见面，先把琉璃带回桌面
 
-| 你现在用的版本 | 如何安装 |
+**Windows V6.1.1 · 稳定性更新**　[更新说明](https://github.com/13579true/Liuli-Desktop/releases/tag/v6.1.1)　·　[校验文件](https://github.com/13579true/Liuli-Desktop/releases/download/v6.1.1/SHA256SUMS.txt)
+
+| 你现在用的版本 | 下载与安装 |
 | :--- | :--- |
-| 第一次使用 | 打开 [最新版下载页](https://github.com/13579true/Liuli-Desktop/releases/latest)，在 **Assets** 中下载带 **Public** 的 ZIP。完整解压，双击 <code>Liuli-Public.exe</code>。 |
-| 原版 V5.3 | 退出托盘中的琉璃，下载 [V5.3 → V5.4 更新包](https://github.com/13579true/Liuli-Desktop/releases/tag/v5.4.0)，解压后运行 <code>Liuli-Update.exe</code>，选中原程序。 |
-| V5.4 及以后 | 从「全部功能 → 系统设置 → 更新中心」检查新版本。下载匹配的增量包后，在更新中心选择 <code>.liuli</code> 文件。 |
+| 第一次使用、V6.1.0、测试版或不确定版本 | 下载 [Windows 完整包](https://github.com/13579true/Liuli-Desktop/releases/download/v6.1.1/Liuli-V6.1.1-Windows-Full.zip)，退出旧版，完整解压到新文件夹，双击 <code>Liuli-Public.exe</code>。 |
+| 原版 V5.6.1 | 下载 [5.6.1 → 6.1.1 增量包](https://github.com/13579true/Liuli-Desktop/releases/download/v6.1.1/Liuli-5.6.1-6.1.1.liuli)。 |
+| GitHub 正式版 V6.0.0 r3 | 下载 [6.0.0 r3 → 6.1.1 增量包](https://github.com/13579true/Liuli-Desktop/releases/download/v6.1.1/Liuli-6.0.0-6.1.1.liuli)。 |
+
+在「全部功能 → 系统设置 → 更新中心」选择对应的 <code>.liuli</code> 文件。升级后点击「同步词卡与主持人指南」，选中程序目录。若补丁不匹配，改用完整包。回退仅恢复主程序。
 
 > 第一次下载时，请保留程序旁的 <code>Liuli-GitHub.txt</code>。从旧版升级的用户可以在「GitHub 设置」里填写 <code>13579true/Liuli-Desktop</code>，保存并检查。自动提醒可随时关闭。
 
@@ -42,9 +46,11 @@
 
 | 看图猜成语 | 谁是卧底 | 你画我猜 |
 | :---: | :---: | :---: |
-| 72 幅插画，分队抢答 | 100 组词，4–12 人推理投票 | 240 个词，一人比划全班猜 |
+| 72 幅插画，分队抢答 | 280 组词，120 套纸条 | 408 道题，2–4 队轮流比划 |
 
 主持人可以提前打开 <code>Party-Guide.txt</code> 查看流程。<code>Liuli-Act.html</code> 是给表演者看的秘密词卡，记得别投到大屏上。
+
+角色立绘来自 [わたおび](https://wataokiba.net/)。
 
 ---
 

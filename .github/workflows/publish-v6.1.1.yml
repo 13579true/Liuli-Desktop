@@ -1,0 +1,30 @@
+name: Publish verified Windows 6.1.1
+on:
+  push:
+    branches: [windows-v6.1.1]
+    paths: ['.github/workflows/publish-v6.1.1.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == '13579true/Liuli-Desktop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify the three Windows assets and publish v6.1.1 once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: 13579true/Liuli-Desktop
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v6.1.1 >/dev/null 2>&1; then exit 0; fi
+          for name in Liuli-5.6.1-6.1.1.liuli Liuli-6.0.0-6.1.1.liuli SHA256SUMS.txt RELEASE-v6.1.1.md; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/$name?ref=$GITHUB_SHA" > "$name"
+          done
+          for n in {0..8}; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/parts/windows.00$n?ref=$GITHUB_SHA" >> Liuli-V6.1.1-Windows-Full.zip
+          done
+          sha256sum -c SHA256SUMS.txt
+          unzip -tq Liuli-V6.1.1-Windows-Full.zip
+          gh release create v6.1.1 --target "$GITHUB_SHA" --title "星落琉璃盏 V6.1.1 · 稳定性修复" --notes-file RELEASE-v6.1.1.md Liuli-V6.1.1-Windows-Full.zip Liuli-5.6.1-6.1.1.liuli Liuli-6.0.0-6.1.1.liuli SHA256SUMS.txt

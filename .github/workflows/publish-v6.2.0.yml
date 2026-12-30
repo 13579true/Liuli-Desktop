@@ -1,0 +1,34 @@
+name: Publish verified Windows 6.2.0
+on:
+  push:
+    branches: [windows-v6.2.0]
+    paths: ['.github/workflows/publish-v6.2.0.yml']
+permissions:
+  contents: write
+concurrency:
+  group: publish-liuli-windows-620
+jobs:
+  publish:
+    if: github.repository == '13579true/Liuli-Desktop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify the five Windows assets before publishing v6.2.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: 13579true/Liuli-Desktop
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v6.2.0 >/dev/null 2>&1; then exit 0; fi
+          git init -q
+          git fetch -q --no-tags --depth=1 "https://github.com/$GH_REPO.git" "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cat parts/from561.00{0..1} > Liuli-5.6.1-6.2.0.liuli
+          cat parts/windows.00{0..9} > Liuli-V6.2.0-Windows-Full.zip
+          sha256sum --strict -c SHA256SUMS.txt
+          unzip -tq Liuli-V6.2.0-Windows-Full.zip
+          unzip -p Liuli-V6.2.0-Windows-Full.zip Liuli-Public.exe | sha256sum | grep -q '^0db8391e6a21b8813573362884fe4a9359c7d425c22566159dc2704e3fcc89b4 '
+          test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = v6.1.1
+          gh release create v6.2.0 --target "$GITHUB_SHA" --latest --title "星落琉璃盏 V6.2.0 · 星湖捧星与界面更新" --notes-file RELEASE-v6.2.0.md Liuli-V6.2.0-Windows-Full.zip Liuli-6.1.1-6.2.0.liuli Liuli-6.1.0-6.2.0.liuli Liuli-6.0.0-6.2.0.liuli Liuli-5.6.1-6.2.0.liuli SHA256SUMS.txt
